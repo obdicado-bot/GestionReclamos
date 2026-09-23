@@ -704,42 +704,42 @@
 
   /* Must win over any author display:flex/block/etc. set on the same element */
   [hidden]{display:none !important;}
+[hidden]{display:none!important;}
+#nav-historial,#btn-header-history,#btn-home-history,#btn-ver-historial{display:none!important;}
+.shell-menu-btn{display:flex;}
+.sidebar-head{display:flex;flex-direction:column;height:auto!important;padding:20px!important;}
+.sidebar-logo{width:112px!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0 auto 10px!important;}
+#logo-success{width:145px!important;height:auto!important;max-height:none!important;object-fit:contain!important;}
+.sidebar-close{align-self:flex-end;background:transparent;border:1px solid #ffffff50;color:white;border-radius:8px;padding:7px 10px;cursor:pointer;margin:8px;}
+@media(min-width:900px){body.sidebar-collapsed .sidebar{display:none;}}
+.important-hint{background:#fdf6e3;border-left:4px solid #f5c242;padding:12px;color:#65480c;line-height:1.5;}
+.receipt-detail{width:100%;background:white;color:var(--ink);text-align:left;border-radius:14px;padding:22px;margin-top:20px;overflow-wrap:anywhere;}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.receipt-grid small{display:block;color:var(--gray-500);margin-bottom:4px;}
+.receipt-product{padding:16px 0;border-top:1px solid #dde4ee;margin-top:12px;}
+.receipt-photos{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;}
+.receipt-photos figure{margin:0;font-size:11px;color:#536077;}
+.receipt-photos img{display:block;width:120px;height:90px;object-fit:contain;background:#f4f7fb;margin-top:5px;}
+.receipt-notice{font-size:14px;line-height:1.6;}
+@media(max-width:600px){.receipt-grid{grid-template-columns:1fr;}.receipt-detail{padding:16px;}}
+#print-area{color:#111a2b;background:white;overflow-wrap:anywhere;}
+#print-area .receipt-photos{display:flex;gap:18px;margin-top:8px;}
+#print-area .receipt-photos img{width:150px;height:105px;object-fit:contain;}
+#print-area .receipt-product{break-inside:avoid;}
+#print-area .receipt-product{padding:8px 0;margin-top:6px;font-size:12px;}
+#print-area .receipt-product p{margin:4px 0;}
+@media print{@page{size:A4;margin:12mm;}#print-area{width:186mm;} .pdf-header{margin-bottom:12px;} .pdf-footer{margin-top:16px;} }
+@media print{body{background:#fff!important;min-height:0;}#print-area .receipt-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
 <div id="toast-container" aria-live="polite"></div>
 
 <!-- ===================== LOGIN ===================== -->
-<section class="screen" id="screen-login">
-  <div class="login-screen">
-    <span class="login-sparkle" style="width:5px;height:5px;top:18%;left:20%;animation-delay:.2s;"></span>
-    <span class="login-sparkle" style="width:3px;height:3px;top:30%;left:78%;animation-delay:1.1s;"></span>
-    <span class="login-sparkle" style="width:4px;height:4px;top:68%;left:14%;animation-delay:1.9s;"></span>
-    <span class="login-sparkle" style="width:6px;height:6px;top:74%;left:82%;animation-delay:.7s;"></span>
-    <span class="login-sparkle" style="width:3px;height:3px;top:12%;left:60%;animation-delay:2.4s;"></span>
-    <div class="login-card">
-      <img class="login-star glow-pulse" id="logo-login" alt="Tesalia CBC · Calidad e Inocuidad">
-      <div class="login-brand">TESALIA CBC ECUADOR</div>
-      <h1 class="login-title">Gestión de Reclamos</h1>
-      <p class="login-sub">Ingresa la contraseña de acceso para continuar.</p>
-      <div class="field">
-        <label>Contraseña</label>
-        <div class="password-wrap">
-          <input type="password" id="input-login-pass" class="text-input" placeholder="••••••••••" autocomplete="off">
-          <button type="button" class="pw-eye" id="btn-toggle-pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña"><i class="fa-solid fa-eye"></i></button>
-        </div>
-        <p class="field-error" id="err-login"></p>
-      </div>
-      <button class="btn btn-gold btn-block btn-lg" id="btn-login">Ingresar <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
-      <p class="login-footer">Acceso restringido · Personal autorizado de Tesalia CBC</p>
-    </div>
-  </div>
-</section>
-
 <div class="app-shell" id="app-shell" hidden>
 
   <!-- ===================== SIDEBAR ===================== -->
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar"><button type="button" class="sidebar-close" id="btn-close-sidebar">Ocultar panel ✕</button>
     <div class="sidebar-head">
       <img class="sidebar-logo" id="logo-drawer" alt="Tesalia CBC">
       <div class="sidebar-brand">Tesalia CBC Ecuador</div>
@@ -771,7 +771,7 @@
   <!-- ===================== MAIN ===================== -->
   <div class="shell-main">
     <header class="shell-header">
-      <button type="button" class="shell-menu-btn" id="btn-menu-toggle" title="Menú" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+      <button type="button" class="shell-menu-btn" id="btn-menu-toggle" title="Menú" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
       <div class="shell-header-text">
         <h2 class="shell-title" id="shell-title">Inicio</h2>
         <p class="shell-subtitle" id="shell-subtitle">Resumen general de reclamos</p>
@@ -815,30 +815,28 @@
     <div class="form-card" id="paso-1">
       <h3 class="form-section-title">Información general del reclamo</h3>
       <div class="field">
-        <label>Nombre/Código de cliente <span class="required-star">*</span></label>
+        <label>Nombre completo del cliente <span class="required-star">*</span></label>
         <div class="combo" id="combo-cliente">
           <div class="combo-input-wrap">
             <span class="combo-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" id="input-cliente" placeholder="Ingrese código o nombre del cliente" autocomplete="off">
+            <input type="text" id="input-cliente" placeholder="Escribe el nombre completo o selecciona uno" autocomplete="off">
             <button type="button" class="combo-chevron" id="chevron-cliente" aria-label="Mostrar clientes"><i class="fa-solid fa-chevron-down"></i></button>
           </div>
           <div class="combo-list" id="list-cliente"></div>
         </div>
-        <button type="button" class="btn-chip" id="btn-open-nuevo-cliente">+ Nuevo Cliente</button>
         <p class="field-error" id="err-cliente"></p>
       </div>
 
       <div class="field">
-        <label>Nombre/Código ejecutivo de ventas <span class="required-star">*</span></label>
+        <label>Nombres y Apellidos equipo comercial <span class="required-star">*</span></label>
         <div class="combo" id="combo-ejecutivo">
           <div class="combo-input-wrap">
             <span class="combo-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" id="input-ejecutivo" placeholder="Ingrese código o nombre del ejecutivo" autocomplete="off">
+            <input type="text" id="input-ejecutivo" placeholder="Escribe nombres y apellidos o selecciona" autocomplete="off">
             <button type="button" class="combo-chevron" id="chevron-ejecutivo" aria-label="Mostrar ejecutivos"><i class="fa-solid fa-chevron-down"></i></button>
           </div>
           <div class="combo-list" id="list-ejecutivo"></div>
         </div>
-        <button type="button" class="btn-chip" id="btn-open-nuevo-ejecutivo">+ Nuevo Ejecutivo</button>
         <p class="field-error" id="err-ejecutivo"></p>
       </div>
 
@@ -850,11 +848,17 @@
       </div>
 
       <div class="field">
-        <label>Teléfono ejecutivo de ventas <span class="required-star">*</span></label>
+        <label>Teléfono del equipo comercial <span class="required-star">*</span></label>
         <input type="tel" id="input-tel-ejecutivo" class="text-input" placeholder="09XXXXXXXX" maxlength="10" inputmode="numeric">
         <p class="field-error" id="err-tel-ejecutivo"></p>
       </div>
 
+      <div class="field">
+        <label for="input-email-ejecutivo">Correo electrónico equipo comercial <span class="required-star">*</span></label>
+        <input type="email" id="input-email-ejecutivo" class="text-input" placeholder="nombre@empresa.com" autocomplete="email" required maxlength="254">
+        <p class="field-hint important-hint">Importante: verifica que el correo sea correcto. Aquí se notificará el cierre del reclamo.</p>
+        <p class="field-error" id="err-email-ejecutivo"></p>
+      </div>
       <div class="field">
         <label>Provincia <span class="required-star">*</span></label>
         <select id="input-provincia" class="text-input select-input">
@@ -875,12 +879,12 @@
         <div class="combo" id="combo-producto">
           <div class="combo-input-wrap">
             <span class="combo-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" id="input-producto" placeholder="Buscar producto" autocomplete="off">
+            <input type="text" id="input-producto" placeholder="Buscar o ingresar nombre del producto" autocomplete="off">
             <button type="button" class="combo-chevron" id="chevron-producto" aria-label="Mostrar productos"><i class="fa-solid fa-chevron-down"></i></button>
           </div>
           <div class="combo-list" id="list-producto"></div>
         </div>
-        <p class="field-hint">¿No está en la lista? Escribe el nombre y toca "Agregar como producto nuevo".</p>
+        <p class="field-hint important-hint"><strong>¿No encuentras el producto?</strong> Escribe su nombre aquí y continúa con «Agregar producto». También puedes seleccionar uno de la lista.</p>
         <p class="field-error" id="err-producto"></p>
       </div>
 
@@ -892,50 +896,21 @@
       </div>
 
       <div class="field">
-        <label>Lote <span class="required-star">*</span></label>
-        <div class="lote-builder">
-          <div class="lote-sub">
-            <span class="lote-sub-label">Planta</span>
-            <select id="input-planta" class="text-input select-input">
-              <option value="LG">LG · Guayaquil</option>
-              <option value="LM">LM · Machachi</option>
-              <option value="LMI">LMI · Milagro</option>
-              <option value="LMA">LMA · Machala</option>
-            </select>
+        <label for="input-lote-foto">Subir foto del lote <span class="required-star">*</span></label>
+        <p class="field-hint">Fotografía el código del lote de forma clara y legible.</p>
+        <div class="evidence-box" id="lote-evidence-box">
+          <input type="file" id="input-lote-foto" accept="image/*" capture="environment" hidden>
+          <div class="evidence-placeholder" id="lote-evidence-placeholder" role="button" tabindex="0" aria-label="Subir foto del lote">
+            <span><i class="fa-regular fa-image"></i></span><span>Toca para subir una foto</span>
           </div>
-          <div class="lote-sub">
-            <span class="lote-sub-label">N° de línea</span>
-            <input type="number" id="input-lote-num" class="text-input" placeholder="Ej. 11" min="1" max="99">
-          </div>
-        </div>
-        <div class="lote-datetime-field" id="lote-datetime-field">
-          <span class="lote-sub-label">Fecha y hora del lote</span>
-          <button type="button" class="datetime-trigger" id="btn-lote-datetime">
-            <span class="dt-icon"><i class="fa-regular fa-calendar"></i></span>
-            <span id="datetime-trigger-label">Toca para elegir fecha y hora</span>
-            <span class="dt-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-          </button>
-          <div class="datetime-popover" id="datetime-popover" hidden>
-            <div class="cal-header">
-              <button type="button" class="cal-nav" id="cal-prev" aria-label="Mes anterior"><i class="fa-solid fa-chevron-left"></i></button>
-              <span class="cal-month-label" id="cal-month-label">—</span>
-              <button type="button" class="cal-nav" id="cal-next" aria-label="Mes siguiente"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-            <div class="cal-weekdays"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
-            <div class="cal-grid" id="cal-grid"></div>
-            <div class="time-row">
-              <span class="lote-sub-label">Hora</span>
-              <select id="sel-hora" class="text-input select-input time-select"></select>
-              <span class="time-sep">:</span>
-              <select id="sel-minuto" class="text-input select-input time-select"></select>
-            </div>
-            <div class="dt-actions">
-              <button type="button" class="btn-chip" id="btn-dt-ahora">Usar ahora</button>
-              <button type="button" class="btn btn-primary" id="btn-dt-aceptar">Aceptar</button>
+          <div class="evidence-preview-wrap" id="lote-foto-wrap" hidden>
+            <img id="lote-foto-preview" class="evidence-preview" alt="Evidencia del lote">
+            <div class="evidence-actions">
+              <button type="button" class="evidence-action-btn" id="cambiar-lote-foto"><i class="fa-solid fa-rotate"></i> Cambiar foto</button>
+              <button type="button" class="evidence-action-btn evidence-action-btn--danger" id="quitar-lote-foto"><i class="fa-solid fa-trash-can"></i> Quitar</button>
             </div>
           </div>
         </div>
-        <p class="field-hint">Se generará como: <strong id="lote-preview">—</strong></p>
         <p class="field-error" id="err-lote"></p>
       </div>
 
@@ -979,14 +954,18 @@
     <!-- Paso 3 -->
     <div id="paso-3" class="paso3-wrap" hidden>
       <div class="success-card">
-        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
-        <h2>Reclamo registrado exitosamente</h2>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2 id="receipt-title">Reclamo registrado exitosamente</h2>
         <p class="success-sub">Se guardó en este dispositivo con <strong id="success-count">0</strong> producto(s).</p>
         <p class="success-sub" id="success-fecha"></p>
         <img class="brand-logo brand-logo--sm glow-pulse" id="logo-success" alt="Tesalia CBC">
         <p class="slogan">Su experiencia, nuestra prioridad</p>
+        <div id="receipt-detail" class="receipt-detail"></div>
+        <p id="receipt-notice" class="receipt-notice"></p>
         <div class="btn-col">
-          <button class="btn btn-primary btn-block" id="btn-nuevo-otro">Registrar otro reclamo</button>
+          <button class="btn btn-outline btn-block" id="btn-receipt-pdf">Generar comprobante PDF · 1 página</button>
+          <button class="btn btn-outline btn-block" id="btn-retry-send" hidden>Reintentar envío</button>
+          <button class="btn btn-primary btn-block" id="btn-nuevo-otro">Registrar nuevo reclamo</button>
           <button class="btn btn-outline btn-block" id="btn-ver-historial">Ver reclamos guardados</button>
         </div>
       </div>
@@ -1007,62 +986,6 @@
 </div>
 
 <!-- ===================== MODAL NUEVO CLIENTE ===================== -->
-<div class="modal-overlay" id="modal-cliente" hidden>
-  <div class="modal-panel">
-    <div class="topbar">
-      <button class="icon-btn" id="btn-close-cliente" title="Cerrar">✕</button>
-      <h2 class="topbar-title">Nuevo Cliente</h2>
-    </div>
-    <div class="modal-body">
-      <div class="field">
-        <label>Código del cliente <span class="required-star">*</span></label>
-        <input type="text" id="nc-codigo" class="text-input" placeholder="Ej. 100234">
-        <p class="field-error" id="err-nc-codigo"></p>
-      </div>
-      <div class="field">
-        <label>Nombre comercial <span class="required-star">*</span></label>
-        <input type="text" id="nc-nombre" class="text-input" placeholder="Ej. Tienda La Esquina">
-        <p class="field-error" id="err-nc-nombre"></p>
-      </div>
-      <div class="field">
-        <label>Número de teléfono del cliente <span class="required-star">*</span></label>
-        <input type="tel" id="nc-telefono" class="text-input" placeholder="09XXXXXXXX" maxlength="10" inputmode="numeric">
-        <p class="field-error" id="err-nc-telefono"></p>
-      </div>
-      <button class="btn btn-primary btn-block" id="btn-guardar-cliente">Guardar</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== MODAL NUEVO EJECUTIVO ===================== -->
-<div class="modal-overlay" id="modal-ejecutivo" hidden>
-  <div class="modal-panel">
-    <div class="topbar">
-      <button class="icon-btn" id="btn-close-ejecutivo" title="Cerrar">✕</button>
-      <h2 class="topbar-title">Nuevo ejecutivo</h2>
-    </div>
-    <div class="modal-body">
-      <div class="field">
-        <label>Código de empleado <span class="required-star">*</span></label>
-        <input type="text" id="ne-codigo" class="text-input" placeholder="Ej. 4521" inputmode="numeric">
-        <p class="field-error" id="err-ne-codigo"></p>
-      </div>
-      <div class="field">
-        <label>Nombres completos <span class="required-star">*</span></label>
-        <input type="text" id="ne-nombre" class="text-input" placeholder="Ej. María Pérez">
-        <p class="field-error" id="err-ne-nombre"></p>
-      </div>
-      <div class="field">
-        <label>Número de teléfono ejecutivo de ventas <span class="required-star">*</span></label>
-        <input type="tel" id="ne-telefono" class="text-input" placeholder="09XXXXXXXX" maxlength="10" inputmode="numeric">
-        <p class="field-error" id="err-ne-telefono"></p>
-      </div>
-      <button class="btn btn-primary btn-block" id="btn-guardar-ejecutivo">Guardar</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== MODAL AYUDA ===================== -->
 <div class="modal-overlay" id="modal-ayuda" hidden>
   <div class="modal-panel">
     <div class="topbar">
@@ -1071,8 +994,8 @@
     </div>
     <div class="modal-body">
       <p style="margin:0;font-size:14px;line-height:1.55;">1. Toca <strong>+ Nuevo reclamo</strong> y completa los datos del cliente y del ejecutivo de ventas.</p>
-      <p style="margin:0;font-size:14px;line-height:1.55;">2. Agrega uno o más productos con su lote, cantidad, observaciones y una foto de evidencia.</p>
-      <p style="margin:0;font-size:14px;line-height:1.55;">3. Guarda el reclamo. Podrás verlo luego en <strong>Reclamos guardados</strong> y exportarlo en PDF.</p>
+      <p style="margin:0;font-size:14px;line-height:1.55;">2. Selecciona o escribe un producto. Agrega cantidad, observaciones, foto del lote y foto de evidencia.</p>
+      <p style="margin:0;font-size:14px;line-height:1.55;">3. Guarda y finaliza. Revisa el detalle completo y genera tu comprobante de una página; en la ventana de impresión selecciona «Guardar como PDF».</p>
       <p style="margin:0;font-size:12.5px;color:var(--gray-500);">Los datos se guardan únicamente en este dispositivo/navegador. Exporta en PDF los reclamos que quieras conservar o compartir.</p>
     </div>
   </div>
@@ -1217,8 +1140,6 @@ var PLANTAS = {LG:"Guayaquil", LM:"Machachi", LMI:"Milagro", LMA:"Machala"};
 var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
 var LS_KEYS = { clientes:"cbc_clientes", ejecutivos:"cbc_ejecutivos", reclamos:"cbc_reclamos" };
-var AUTH_KEY = "cbc_auth_ok";
-var PASSWORD = "Calidad.2026";
 var POWER_AUTOMATE_URL = "https://defaulte9193073ba8b4e388647ba66872708.21.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/a6f74fe2240349bfae82b506b01fc70c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=X-27tGfHZnPuXjbh1MAEjyCpsHz_S1lBMZ3Hk9N1mQA";
 
 /* =========================================================
@@ -1358,42 +1279,13 @@ function confirmLeaveWizard(){
 /* =========================================================
    LOGIN
 ========================================================= */
-function initLogin(){
-  if(sessionStorage.getItem(AUTH_KEY) === "1"){
-    $("screen-login").remove();
-    showScreen("nuevo");
-  }else{
-    showScreen("login");
-    setTimeout(function(){ var el = $("input-login-pass"); if(el) el.focus(); }, 350);
-  }
-}
-function doLogin(){
-  var input = $("input-login-pass");
-  var val = input.value;
-  if(val === PASSWORD){
-    sessionStorage.setItem(AUTH_KEY, "1");
-    showScreen("nuevo");
-  }else{
-    setFieldError("err-login","Contraseña incorrecta. Intenta nuevamente.");
-    input.classList.add("shake");
-    setTimeout(function(){ input.classList.remove("shake"); }, 450);
-    toast("Contraseña incorrecta.", "error", 2600);
-  }
-}
-$("btn-login").addEventListener("click", doLogin);
-$("input-login-pass").addEventListener("keydown", function(e){ if(e.key === "Enter") doLogin(); });
-$("input-login-pass").addEventListener("input", function(){ clearFieldError("err-login"); });
-$("btn-toggle-pass").addEventListener("click", function(){
-  var inp = $("input-login-pass");
-  inp.type = inp.type === "password" ? "text" : "password";
-  var icon = this.querySelector("i");
-  if(icon) icon.className = inp.type === "password" ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
-});
+function initLogin(){ showScreen("nuevo"); }
 
 /* =========================================================
    SIDEBAR (persistente en escritorio, panel deslizante en móvil)
 ========================================================= */
 function openSidebar(){
+  if(window.innerWidth>=900){document.body.classList.remove("sidebar-collapsed");return;}
   $("sidebar-overlay").hidden = false;
   document.body.classList.add("modal-open");
   requestAnimationFrame(function(){
@@ -1402,15 +1294,18 @@ function openSidebar(){
   });
 }
 function closeSidebar(){
+  if(window.innerWidth>=900){document.body.classList.add("sidebar-collapsed");return;}
   $("sidebar").classList.remove("is-open");
   $("sidebar-overlay").classList.remove("is-open");
   document.body.classList.remove("modal-open");
   setTimeout(function(){ $("sidebar-overlay").hidden = true; }, 220);
 }
 $("btn-menu-toggle").addEventListener("click", function(){
+  if(window.innerWidth>=900){document.body.classList.toggle("sidebar-collapsed");return;}
   if($("sidebar").classList.contains("is-open")) closeSidebar(); else openSidebar();
 });
 $("sidebar-overlay").addEventListener("click", closeSidebar);
+$("btn-close-sidebar").addEventListener("click", closeSidebar);
 
 $("nav-nuevo").addEventListener("click", function(){
   closeSidebar();
@@ -1546,50 +1441,34 @@ function matchQuery(haystack, query){
   return haystack.toLowerCase().indexOf(q) !== -1;
 }
 
-/* ---- Combobox Cliente ---- */
 createCombobox({
-  inputEl: $("input-cliente"),
-  listEl: $("list-cliente"),
-  chevronEl: $("chevron-cliente"),
-  emptyText: "Sin clientes. Usa “+ Nuevo Cliente” para crear uno.",
-  getItems: function(query){
-    return getClientes().filter(function(c){ return matchQuery(c.idName, query); }).slice(0,50);
-  },
-  renderOption: function(item){
-    return '<div class="opt-title">'+escapeHtml(item.id)+' &middot; '+escapeHtml(item.nombre)+'</div>'+
-           '<div class="opt-sub">Tel: '+escapeHtml(item.telefono||"-")+'</div>';
-  },
-  getLabel: function(item){ return item.idName; },
-  onSelect: function(item, isTyping){
-    if(isTyping){ state.clienteSel = null; return; }
-    state.clienteSel = item;
-    clearFieldError("err-cliente");
-  }
+ inputEl: $("input-cliente"), listEl: $("list-cliente"), chevronEl: $("chevron-cliente"),
+ emptyText: "Escribe el nombre completo. Se recordará al registrar el reclamo.",
+ getItems: function(q){return getClientes().filter(function(p){return matchQuery(p.nombre,q);}).slice(0,50);},
+ renderOption: function(p){return '<div class="opt-title">'+escapeHtml(p.nombre)+'</div><div class="opt-sub">'+escapeHtml(p.telefono||'')+'</div>';},
+ getLabel: function(p){return p.nombre;},
+ onSelect: function(p,typing){
+   state.clienteSel=typing?null:p;
+   if(typing){$("input-tel-cliente").value='';return;}
+   $("input-tel-cliente").value=p.telefono||'';
+   
+   validatePhoneField($("input-tel-cliente")); clearFieldError("err-cliente");
+ }
 });
 
-/* ---- Combobox Ejecutivo ---- */
 createCombobox({
-  inputEl: $("input-ejecutivo"),
-  listEl: $("list-ejecutivo"),
-  chevronEl: $("chevron-ejecutivo"),
-  emptyText: "Sin ejecutivos. Usa “+ Nuevo Ejecutivo” para crear uno.",
-  getItems: function(query){
-    return getEjecutivos().filter(function(e){ return matchQuery(e.nameId, query); }).slice(0,50);
-  },
-  renderOption: function(item){
-    return '<div class="opt-title">'+escapeHtml(item.id)+' &middot; '+escapeHtml(item.nombre)+'</div>'+
-           '<div class="opt-sub">Tel: '+escapeHtml(item.telefono||"-")+'</div>';
-  },
-  getLabel: function(item){ return item.nameId; },
-  onSelect: function(item, isTyping){
-    if(isTyping){ state.ejecutivoSel = null; return; }
-    state.ejecutivoSel = item;
-    clearFieldError("err-ejecutivo");
-    if(!$("input-tel-ejecutivo").value.trim() && item.telefono){
-      $("input-tel-ejecutivo").value = item.telefono;
-      validatePhoneField($("input-tel-ejecutivo"));
-    }
-  }
+ inputEl: $("input-ejecutivo"), listEl: $("list-ejecutivo"), chevronEl: $("chevron-ejecutivo"),
+ emptyText: "Escribe el nombre completo. Se recordará al registrar el reclamo.",
+ getItems: function(q){return getEjecutivos().filter(function(p){return matchQuery(p.nombre,q);}).slice(0,50);},
+ renderOption: function(p){return '<div class="opt-title">'+escapeHtml(p.nombre)+'</div><div class="opt-sub">'+escapeHtml(p.telefono||'')+'</div>';},
+ getLabel: function(p){return p.nombre;},
+ onSelect: function(p,typing){
+   state.ejecutivoSel=typing?null:p;
+   if(typing){$("input-tel-ejecutivo").value='';$("input-email-ejecutivo").value="";return;}
+   $("input-tel-ejecutivo").value=p.telefono||'';
+   $("input-email-ejecutivo").value=p.email||"";
+   validatePhoneField($("input-tel-ejecutivo")); clearFieldError("err-ejecutivo");
+ }
 });
 
 /* ---- Combobox Producto (con opcion de crear) ---- */
@@ -1630,7 +1509,7 @@ function validatePhoneField(input){
   if(!v) return;
   if(!phoneValid(v)) input.classList.add("is-invalid");
 }
-["input-tel-cliente","input-tel-ejecutivo","nc-telefono","ne-telefono"].forEach(function(id){
+["input-tel-cliente","input-tel-ejecutivo"].forEach(function(id){
   var el = $(id);
   el.addEventListener("input", function(){
     el.value = el.value.replace(/[^0-9]/g,"").slice(0,10);
@@ -1658,8 +1537,15 @@ $("btn-paso1-siguiente").addEventListener("click", function(){
   var provincia = $("input-provincia").value;
 
   var faltantes = [];
-  if(!state.clienteSel){ faltantes.push(1); setFieldError("err-cliente","Selecciona un cliente de la lista."); }
-  if(!state.ejecutivoSel){ faltantes.push(1); setFieldError("err-ejecutivo","Selecciona un ejecutivo de la lista."); }
+  var email = $("input-email-ejecutivo");
+  clearFieldError("err-email-ejecutivo");
+  if(!email.value.trim() || !email.checkValidity()){faltantes.push(1);setFieldError("err-email-ejecutivo","Ingresa un correo empresarial válido y verifica que esté correcto.");}
+  ["cliente","ejecutivo"].forEach(function(type){
+    var name=$("input-"+type).value.trim();
+    if(name && !state[type+"Sel"]) state[type+"Sel"]={id:uid(),nombre:name};
+  });
+  if(!state.clienteSel){ faltantes.push(1); setFieldError("err-cliente","Escribe el nombre completo del cliente."); }
+  if(!state.ejecutivoSel){ faltantes.push(1); setFieldError("err-ejecutivo","Escribe los nombres y apellidos del equipo comercial."); }
   if(!telCliente){ faltantes.push(1); setFieldError("err-tel-cliente","Campo obligatorio."); }
   if(!telEjecutivo){ faltantes.push(1); setFieldError("err-tel-ejecutivo","Campo obligatorio."); }
   if(!provincia){ faltantes.push(1); setFieldError("err-provincia","Selecciona una provincia."); }
@@ -1683,241 +1569,9 @@ $("btn-paso1-siguiente").addEventListener("click", function(){
 function openModal(id){ $(id).hidden = false; document.body.classList.add("modal-open"); }
 function closeModal(id){ $(id).hidden = true; document.body.classList.remove("modal-open"); }
 
-$("btn-open-nuevo-cliente").addEventListener("click", function(){
-  $("nc-codigo").value = ""; $("nc-nombre").value = ""; $("nc-telefono").value = "";
-  ["err-nc-codigo","err-nc-nombre","err-nc-telefono"].forEach(clearFieldError);
-  $("nc-telefono").classList.remove("is-valid","is-invalid");
-  openModal("modal-cliente");
-  setTimeout(function(){ $("nc-codigo").focus(); }, 50);
-});
-$("btn-close-cliente").addEventListener("click", function(){ closeModal("modal-cliente"); });
-
-$("btn-guardar-cliente").addEventListener("click", function(){
-  var codigo = $("nc-codigo").value.trim();
-  var nombre = $("nc-nombre").value.trim();
-  var telefono = $("nc-telefono").value.trim();
-  ["err-nc-codigo","err-nc-nombre","err-nc-telefono"].forEach(clearFieldError);
-
-  var ok = true;
-  if(!codigo){ setFieldError("err-nc-codigo","Código requerido."); ok = false; }
-  if(!nombre){ setFieldError("err-nc-nombre","Nombre comercial requerido."); ok = false; }
-  if(!telefono){ setFieldError("err-nc-telefono","Teléfono requerido."); ok = false; }
-  if(!ok){ toast("Complete todos los campos obligatorios.", "warning"); return; }
-  if(!phoneValid(telefono)){
-    setFieldError("err-nc-telefono","Debe iniciar con 09 y tener 10 dígitos.");
-    toast("Ingrese un número de teléfono válido. Debe comenzar con 09 y tener 10 dígitos.", "error");
-    return;
-  }
-
-  var nombreUpper = nombre.toUpperCase();
-  var cliente = { id: codigo, nombre: nombreUpper, telefono: telefono, idName: codigo+" - "+nombreUpper };
-  var clientes = getClientes();
-  var idx = clientes.findIndex(function(c){ return c.id === codigo; });
-  if(idx >= 0) clientes[idx] = cliente; else clientes.push(cliente);
-  if(!saveLS(LS_KEYS.clientes, clientes)){
-    toast("No se pudo guardar el cliente (almacenamiento lleno).", "error");
-    return;
-  }
-  state.clienteSel = cliente;
-  $("input-cliente").value = cliente.idName;
-  clearFieldError("err-cliente");
-  closeModal("modal-cliente");
-  toast("Se registró correctamente el nuevo cliente.", "success");
-  refreshHomeStats();
-});
-
-$("btn-open-nuevo-ejecutivo").addEventListener("click", function(){
-  $("ne-codigo").value = ""; $("ne-nombre").value = ""; $("ne-telefono").value = "";
-  ["err-ne-codigo","err-ne-nombre","err-ne-telefono"].forEach(clearFieldError);
-  $("ne-telefono").classList.remove("is-valid","is-invalid");
-  openModal("modal-ejecutivo");
-  setTimeout(function(){ $("ne-codigo").focus(); }, 50);
-});
-$("btn-close-ejecutivo").addEventListener("click", function(){ closeModal("modal-ejecutivo"); });
-
-$("btn-guardar-ejecutivo").addEventListener("click", function(){
-  var codigo = $("ne-codigo").value.trim();
-  var nombre = $("ne-nombre").value.trim();
-  var telefono = $("ne-telefono").value.trim();
-  ["err-ne-codigo","err-ne-nombre","err-ne-telefono"].forEach(clearFieldError);
-
-  var ok = true;
-  if(!codigo){ setFieldError("err-ne-codigo","Código requerido."); ok = false; }
-  if(!nombre){ setFieldError("err-ne-nombre","Nombre requerido."); ok = false; }
-  if(!telefono){ setFieldError("err-ne-telefono","Teléfono requerido."); ok = false; }
-  if(!ok){ toast("Complete todos los campos obligatorios.", "warning"); return; }
-  if(!phoneValid(telefono)){
-    setFieldError("err-ne-telefono","Debe iniciar con 09 y tener 10 dígitos.");
-    toast("Ingrese un número de teléfono válido. Debe comenzar con 09 y tener 10 dígitos.", "error");
-    return;
-  }
-
-  var nombreUpper = nombre.toUpperCase();
-  var ejecutivo = { id: codigo, nombre: nombreUpper, telefono: telefono, nameId: codigo+" - "+nombreUpper };
-  var ejecutivos = getEjecutivos();
-  var idx = ejecutivos.findIndex(function(e){ return e.id === codigo; });
-  if(idx >= 0) ejecutivos[idx] = ejecutivo; else ejecutivos.push(ejecutivo);
-  if(!saveLS(LS_KEYS.ejecutivos, ejecutivos)){
-    toast("No se pudo guardar el ejecutivo (almacenamiento lleno).", "error");
-    return;
-  }
-  state.ejecutivoSel = ejecutivo;
-  $("input-ejecutivo").value = ejecutivo.nameId;
-  clearFieldError("err-ejecutivo");
-  if(!$("input-tel-ejecutivo").value.trim()){
-    $("input-tel-ejecutivo").value = ejecutivo.telefono;
-    validatePhoneField($("input-tel-ejecutivo"));
-  }
-  closeModal("modal-ejecutivo");
-  toast("Se registró correctamente el nuevo ejecutivo.", "success");
-  refreshHomeStats();
-});
-
-
 /* =========================================================
    PASO 2: SELECTOR DE FECHA Y HORA (custom)
 ========================================================= */
-function populateHourMinuteSelects(){
-  var selH = $("sel-hora"), selM = $("sel-minuto");
-  selH.innerHTML = "";
-  for(var h=0; h<24; h++){
-    var o = document.createElement("option");
-    o.value = h; o.textContent = pad2(h);
-    selH.appendChild(o);
-  }
-  selM.innerHTML = "";
-  for(var m=0; m<60; m++){
-    var o2 = document.createElement("option");
-    o2.value = m; o2.textContent = pad2(m);
-    selM.appendChild(o2);
-  }
-}
-populateHourMinuteSelects();
-
-function openDatetimePopover(){
-  var now = new Date();
-  var base = state.loteDateTime || { year: now.getFullYear(), month: now.getMonth(), day: now.getDate(), hour: now.getHours(), minute: now.getMinutes() };
-  dtTemp = { year: base.year, month: base.month, day: base.day, hour: base.hour, minute: base.minute };
-  calView.year = base.year; calView.month = base.month;
-  $("sel-hora").value = String(dtTemp.hour);
-  $("sel-minuto").value = String(dtTemp.minute);
-  renderCalendar();
-  $("datetime-popover").hidden = false;
-}
-function closeDatetimePopover(){ $("datetime-popover").hidden = true; }
-
-$("btn-lote-datetime").addEventListener("click", function(e){
-  e.stopPropagation();
-  if($("datetime-popover").hidden) openDatetimePopover(); else closeDatetimePopover();
-});
-document.addEventListener("click", function(e){
-  var field = $("lote-datetime-field");
-  if(!field.contains(e.target)) closeDatetimePopover();
-});
-
-function renderCalendar(){
-  $("cal-month-label").textContent = MESES[calView.month] + " " + calView.year;
-  var firstDow = new Date(calView.year, calView.month, 1).getDay(); // 0=Dom
-  var daysInMonth = new Date(calView.year, calView.month+1, 0).getDate();
-  var daysInPrevMonth = new Date(calView.year, calView.month, 0).getDate();
-  var today = new Date();
-  var cells = [];
-  for(var i=0;i<firstDow;i++){
-    cells.push({day: daysInPrevMonth - firstDow + 1 + i, muted:true});
-  }
-  for(var d=1; d<=daysInMonth; d++){
-    cells.push({day:d, muted:false});
-  }
-  while(cells.length % 7 !== 0){
-    cells.push({day: cells.length - firstDow - daysInMonth + 1, muted:true});
-  }
-  var html = cells.map(function(c){
-    var classes = "cal-day";
-    var isToday = !c.muted && c.day === today.getDate() && calView.month === today.getMonth() && calView.year === today.getFullYear();
-    var isSelected = !c.muted && dtTemp && dtTemp.day === c.day && dtTemp.month === calView.month && dtTemp.year === calView.year;
-    if(isToday) classes += " is-today";
-    if(isSelected) classes += " is-selected";
-    if(c.muted) classes += " is-muted";
-    return '<button type="button" class="'+classes+'" data-day="'+c.day+'" data-muted="'+(c.muted?"1":"0")+'">'+c.day+'</button>';
-  }).join("");
-  $("cal-grid").innerHTML = html;
-  Array.prototype.forEach.call($("cal-grid").querySelectorAll(".cal-day"), function(btn){
-    btn.addEventListener("click", function(){
-      if(btn.getAttribute("data-muted") === "1") return;
-      dtTemp.day = parseInt(btn.getAttribute("data-day"),10);
-      dtTemp.month = calView.month;
-      dtTemp.year = calView.year;
-      // defer the re-render so the click event finishes bubbling first (the
-      // document-level "click outside closes popover" listener checks
-      // field.contains(e.target); mutating innerHTML synchronously here would
-      // detach the clicked button before that check runs, making it think
-      // the click landed outside and closing the popover).
-      setTimeout(renderCalendar, 0);
-    });
-  });
-}
-$("cal-prev").addEventListener("click", function(){
-  calView.month--;
-  if(calView.month < 0){ calView.month = 11; calView.year--; }
-  renderCalendar();
-});
-$("cal-next").addEventListener("click", function(){
-  calView.month++;
-  if(calView.month > 11){ calView.month = 0; calView.year++; }
-  renderCalendar();
-});
-$("btn-dt-ahora").addEventListener("click", function(){
-  var now = new Date();
-  state.loteDateTime = { year: now.getFullYear(), month: now.getMonth(), day: now.getDate(), hour: now.getHours(), minute: now.getMinutes() };
-  updateDatetimeTrigger();
-  updateLotePreview();
-  closeDatetimePopover();
-});
-$("btn-dt-aceptar").addEventListener("click", function(){
-  dtTemp.hour = parseInt($("sel-hora").value,10);
-  dtTemp.minute = parseInt($("sel-minuto").value,10);
-  state.loteDateTime = { year: dtTemp.year, month: dtTemp.month, day: dtTemp.day, hour: dtTemp.hour, minute: dtTemp.minute };
-  updateDatetimeTrigger();
-  updateLotePreview();
-  closeDatetimePopover();
-  clearFieldError("err-lote");
-});
-function updateDatetimeTrigger(){
-  var btn = $("btn-lote-datetime");
-  var label = $("datetime-trigger-label");
-  if(state.loteDateTime){
-    var dt = state.loteDateTime;
-    label.textContent = pad2(dt.day)+"/"+pad2(dt.month+1)+"/"+dt.year+" · "+pad2(dt.hour)+":"+pad2(dt.minute);
-    btn.classList.add("has-value");
-  }else{
-    label.textContent = "Toca para elegir fecha y hora";
-    btn.classList.remove("has-value");
-  }
-}
-
-/* =========================================================
-   PASO 2: LOTE
-========================================================= */
-function computeLote(){
-  var planta = $("input-planta").value;
-  var num = $("input-lote-num").value.trim();
-  if(!planta || !num || !state.loteDateTime) return null;
-  var n = parseInt(num,10);
-  if(!n || n < 1 || n > 99) return null;
-  var dt = state.loteDateTime;
-  var fechaFmt = dt.year+"/"+pad2(dt.month+1)+"/"+pad2(dt.day);
-  var horaFmt = pad2(dt.hour)+":"+pad2(dt.minute);
-  return { planta: planta, plantaNombre: PLANTAS[planta], texto: planta+" "+n+" "+fechaFmt+" "+horaFmt };
-}
-function updateLotePreview(){
-  var lote = computeLote();
-  $("lote-preview").textContent = lote ? lote.texto : "—";
-}
-["input-planta","input-lote-num"].forEach(function(id){
-  $(id).addEventListener("input", updateLotePreview);
-  $(id).addEventListener("change", updateLotePreview);
-});
-
 /* =========================================================
    PASO 2: OBSERVACIONES COUNTER
 ========================================================= */
@@ -1931,6 +1585,7 @@ $("input-observaciones").addEventListener("input", function(){
    PASO 2: EVIDENCIA (upload + compresion + reemplazo)
 ========================================================= */
 function resizeImageFile(file, callback){
+  if(!file.type.startsWith("image/")){toast("Selecciona un archivo de imagen válido.","error");return;}
   var reader = new FileReader();
   reader.onload = function(e){
     var img = new Image();
@@ -1950,12 +1605,28 @@ function resizeImageFile(file, callback){
       catch(err){ dataUrl = e.target.result; }
       callback(dataUrl);
     };
-    img.onerror = function(){ callback(e.target.result); };
+    img.onerror = function(){ toast("No se pudo leer la imagen. Prueba con JPG o PNG.","error"); };
     img.src = e.target.result;
   };
+  reader.onerror=function(){toast("No se pudo leer el archivo.","error");};
   reader.readAsDataURL(file);
 }
 
+var lotUploadVersion=0;
+function setLotImage(url){
+ state.evidenciaLote=url;
+ if(url)$("lote-foto-preview").src=url;else $("lote-foto-preview").removeAttribute("src");
+ $("lote-foto-wrap").hidden=!url;
+ $("lote-evidence-placeholder").hidden=Boolean(url);
+ $("lote-evidence-box").classList.toggle("has-image",Boolean(url));
+ clearFieldError("err-lote");
+}
+function clearLotImage(){lotUploadVersion++;setLotImage(null);$("input-lote-foto").value='';}
+$("input-lote-foto").addEventListener("change",function(){var f=this.files[0];if(f){var version=++lotUploadVersion;setLotImage(null);resizeImageFile(f,function(url){if(version===lotUploadVersion)setLotImage(url);});}});
+$("lote-evidence-box").addEventListener("click",function(){if(!this.classList.contains("has-image"))$("input-lote-foto").click();});
+$("lote-evidence-placeholder").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("input-lote-foto").click();}});
+$("cambiar-lote-foto").addEventListener("click",function(e){e.stopPropagation();$("input-lote-foto").click();});
+$("quitar-lote-foto").addEventListener("click",function(e){e.stopPropagation();clearLotImage();});
 function setEvidenceImage(dataUrl){
   state.evidenciaActual = dataUrl;
   $("evidence-preview").src = dataUrl;
@@ -1998,11 +1669,7 @@ function resetPaso2Form(){
   $("input-producto").value = "";
   state.productoSel = null;
   $("input-cantidad").value = "";
-  $("input-planta").value = "LG";
-  $("input-lote-num").value = "";
-  state.loteDateTime = null;
-  updateDatetimeTrigger();
-  updateLotePreview();
+  clearLotImage();
   $("input-observaciones").value = "";
   $("obs-counter").textContent = "0";
   $("obs-counter").parentElement.classList.remove("is-warn");
@@ -2017,12 +1684,12 @@ $("btn-agregar-producto").addEventListener("click", function(){
   var cantidadRaw = $("input-cantidad").value.trim();
   var cantidad = parseInt(cantidadRaw,10);
   var observacion = $("input-observaciones").value.trim();
-  var lote = computeLote();
+  if(!state.productoSel && $("input-producto").value.trim()) state.productoSel={c:"",d:$("input-producto").value.trim()};
 
   var problemas = [];
   if(!state.productoSel){ problemas.push(1); setFieldError("err-producto","Selecciona o agrega un producto."); }
-  if(!cantidadRaw || isNaN(cantidad) || cantidad <= 0){ problemas.push(1); setFieldError("err-cantidad","Ingresa una cantidad válida."); }
-  if(!lote){ problemas.push(1); setFieldError("err-lote","Completa planta, número de línea y la fecha/hora."); }
+  if(!cantidadRaw || !Number.isInteger(Number(cantidadRaw)) || cantidad <= 0){ problemas.push(1); setFieldError("err-cantidad","Ingresa una cantidad válida."); }
+  if(!state.evidenciaLote){ problemas.push(1); setFieldError("err-lote","Sube una foto legible del lote."); }
   if(!observacion){ problemas.push(1); setFieldError("err-observaciones","Campo obligatorio."); }
   if(!state.evidenciaActual){ problemas.push(1); setFieldError("err-evidencia","Sube una foto como evidencia."); }
 
@@ -2036,11 +1703,8 @@ $("btn-agregar-producto").addEventListener("click", function(){
     producto: state.productoSel.d,
     productoCod: state.productoSel.c || "",
     cantidad: cantidad,
-    lote: lote.texto,
-    planta: lote.plantaNombre,
-    plantaCodigo: $("input-planta").value,
-    linea: $("input-lote-num").value,
-    loteDateTime: state.loteDateTime,
+    lote: "Foto de lote adjunta",
+    evidenciaLote: state.evidenciaLote,
     observacion: observacion,
     evidencia: state.evidenciaActual
   };
@@ -2089,11 +1753,7 @@ $("product-list").addEventListener("click", function(e){
     state.productoSel = {c:product.productoCod || "", d:product.producto};
     $("input-producto").value = product.producto;
     $("input-cantidad").value = product.cantidad;
-    $("input-planta").value = product.plantaCodigo || "LG";
-    $("input-lote-num").value = product.linea || "";
-    state.loteDateTime = product.loteDateTime || null;
-    updateDatetimeTrigger();
-    updateLotePreview();
+    setLotImage(product.evidenciaLote);
     $("input-observaciones").value = product.observacion;
     $("obs-counter").textContent = String(product.observacion.length);
     setEvidenceImage(product.evidencia);
@@ -2123,10 +1783,11 @@ function fmtFecha(iso){
 
 function buildPowerAutomatePayload(reclamo){
   return {
-    ID_Cliente: reclamo.cliente.id + " - " + reclamo.cliente.nombre,
+    ID_Cliente: reclamo.cliente.nombre,
     TelefonoCliente: reclamo.cliente.telefono,
-    Id_Ejecutivo_Ventas: reclamo.ejecutivo.id + " - " + reclamo.ejecutivo.nombre,
+    Id_Ejecutivo_Ventas: reclamo.ejecutivo.nombre,
     Telef_Ejecutivo_Ventas: reclamo.ejecutivo.telefono,
+    Correo_Ejecutivo_Ventas: reclamo.ejecutivo.email,
     Ciudad: reclamo.provincia,
     FechaCreacionReclamoCaso: reclamo.fecha,
     Productos: reclamo.productos.map(function(p){
@@ -2135,8 +1796,9 @@ function buildPowerAutomatePayload(reclamo){
         Lote: p.lote,
         Observacion: p.observacion,
         Evidencia: p.evidencia,
+        EvidenciaLote: p.evidenciaLote,
         Cantidad: p.cantidad,
-        Planta: p.planta
+        Planta: ""
       };
     })
   };
@@ -2171,21 +1833,25 @@ $("btn-paso2-guardar").addEventListener("click", async function(){
     },
     ejecutivo: {
       id: state.ejecutivoSel.id, nombre: state.ejecutivoSel.nombre,
-      telefono: $("input-tel-ejecutivo").value.trim()
+      telefono: $("input-tel-ejecutivo").value.trim(),
+      email: $("input-email-ejecutivo").value.trim()
     },
     provincia: $("input-provincia").value,
     productos: state.carrito
   };
 
+  reclamo.envioPowerAutomate="pendiente";
   var reclamos = getReclamos();
   reclamos.push(reclamo);
   var ok = saveLS(LS_KEYS.reclamos, reclamos);
 
   if(!ok){
-    toast("El almacenamiento local está lleno. Exporta o borra reclamos antiguos e inténtalo de nuevo.", "error", 6000);
+    toast("No se pudo guardar en este navegador. Revisa el espacio o los permisos de almacenamiento y vuelve a intentar.", "error", 6000);
     return;
   }
 
+  rememberContact("clientes",reclamo.cliente);
+  rememberContact("ejecutivos",reclamo.ejecutivo);
   var saveButton = this;
   saveButton.disabled = true;
   saveButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando reclamo';
@@ -2201,6 +1867,8 @@ $("btn-paso2-guardar").addEventListener("click", async function(){
     console.error("No se pudo enviar el reclamo a Power Automate", error);
   }
 
+  state.ultimoReclamo=reclamo;
+  renderReceipt(reclamo);
   $("success-count").textContent = state.carrito.length;
   $("success-fecha").textContent = "Guardado el " + fmtFecha(reclamo.fecha) + (enviado ? " · Enviado correctamente" : " · Guardado localmente; envío pendiente");
   showPaso(3);
@@ -2217,6 +1885,8 @@ function resetWizard(){
   state.clienteSel = null;
   state.ejecutivoSel = null;
   state.carrito = [];
+  $("input-email-ejecutivo").value="";
+  clearFieldError("err-email-ejecutivo");
   $("input-cliente").value = "";
   $("input-ejecutivo").value = "";
   $("input-tel-cliente").value = "";
@@ -2320,25 +1990,43 @@ $("input-buscar-historial").addEventListener("input", renderHistory);
 /* =========================================================
    EXPORTAR PDF (impresion del navegador)
 ========================================================= */
-function fillPrintArea(reclamo){
-  $("pdf-fecha").textContent = fmtFecha(reclamo.fecha);
-  $("pdf-provincia").textContent = reclamo.provincia;
-  $("pdf-cliente").textContent = reclamo.cliente.id + " - " + reclamo.cliente.nombre;
-  $("pdf-tel-cliente").textContent = reclamo.cliente.telefono;
-  $("pdf-ejecutivo").textContent = reclamo.ejecutivo.id + " - " + reclamo.ejecutivo.nombre;
-  $("pdf-tel-ejecutivo").textContent = reclamo.ejecutivo.telefono;
-  $("pdf-productos").innerHTML = reclamo.productos.map(function(p){
-    return '<div class="pdf-product"><img src="'+p.evidencia+'" alt="">'+
-      '<div class="pdf-product-body">'+
-        '<strong>'+escapeHtml(p.producto)+'</strong>'+
-        '<div class="pdf-product-tags"><span>Línea: '+escapeHtml(p.lote)+'</span><span>· Cant: '+escapeHtml(p.cantidad)+'</span><span>· Planta: '+escapeHtml(p.planta)+'</span></div>'+
-        '<div style="font-size:12px;color:#555;">'+escapeHtml(p.observacion)+'</div>'+
-      '</div></div>';
-  }).join("");
+function rememberContact(key,person){
+ var list=loadLS(LS_KEYS[key],[]),name=person.nombre.trim().toLocaleLowerCase();
+ var idx=list.findIndex(function(p){return p.id===person.id||p.nombre.trim().toLocaleLowerCase()===name;});
+ var saved=Object.assign({},person,{idName:person.nombre,nameId:person.nombre});
+ if(idx>=0)list[idx]=saved;else list.push(saved);
+ if(!saveLS(LS_KEYS[key],list))toast("El reclamo se guardó, pero no se pudo recordar el contacto en este navegador.","warning");
 }
-function exportPdf(reclamo){
-  fillPrintArea(reclamo);
-  setTimeout(function(){ window.print(); }, 100);
+function receiptBody(r,photos){
+ var fields=[["Cliente",r.cliente.nombre],["Teléfono del cliente",r.cliente.telefono],["Equipo comercial",r.ejecutivo.nombre],["Teléfono del equipo comercial",r.ejecutivo.telefono],["Correo electrónico equipo comercial",r.ejecutivo.email],["Provincia",r.provincia],["Fecha",fmtFecha(r.fecha)]];
+ return '<div class="receipt-grid">'+fields.map(function(f){return '<div><small>'+f[0]+'</small><strong>'+escapeHtml(f[1]||'—')+'</strong></div>';}).join('')+'</div><h3>Productos reclamados ('+r.productos.length+')</h3>'+r.productos.map(function(p,i){
+ return '<div class="receipt-product"><strong>'+(i+1)+'. '+escapeHtml(p.producto)+'</strong><p>Unidades: '+escapeHtml(p.cantidad)+'</p><p>'+escapeHtml(p.observacion)+'</p><p>Evidencia del producto y foto del lote: adjuntas</p>'+(photos?'<div class="receipt-photos"><figure>Evidencia<img src="'+p.evidencia+'" alt="Evidencia del producto"></figure><figure>Lote<img src="'+p.evidenciaLote+'" alt="Foto del lote"></figure></div>':'')+'</div>';
+ }).join('');
+}
+function receiptNotice(r){return r.envioPowerAutomate==='enviado'?'Revise la gestión en la app de reclamos. Se le notificará el cierre por medio del correo empresarial registrado: '+r.ejecutivo.email+'.':'El envío está pendiente. Reintente para iniciar la gestión y las notificaciones por correo.';}
+function renderReceipt(r){
+ var sent=r.envioPowerAutomate==='enviado';
+ $("receipt-title").textContent=sent?'Reclamo registrado exitosamente':'Reclamo guardado · envío pendiente';
+ $("receipt-detail").innerHTML=receiptBody(r,true);
+ $("receipt-notice").textContent=receiptNotice(r);
+ $("btn-retry-send").hidden=sent;
+}
+$("btn-retry-send").addEventListener("click",async function(){
+ var r=state.ultimoReclamo;this.disabled=true;
+ try{await sendToPowerAutomate(r);r.envioPowerAutomate='enviado';var all=getReclamos();var idx=all.findIndex(function(p){return p.id===r.id;});if(idx>=0)all[idx]=r;saveLS(LS_KEYS.reclamos,all);renderReceipt(r);$("success-fecha").textContent='Guardado el '+fmtFecha(r.fecha)+' · Enviado correctamente';toast('Reclamo enviado correctamente.','success');}
+ catch(e){toast('No se pudo enviar. Verifica la conexión y vuelve a intentar.','error');}
+ finally{this.disabled=false;}
+});
+$("btn-receipt-pdf").addEventListener("click",function(){if(state.ultimoReclamo)exportPdf(state.ultimoReclamo);});
+function fillPrintArea(r){
+ $("print-area").innerHTML='<div id="print-sheet"><div class="pdf-header"><img class="pdf-logo" src="'+LOGO_SRC+'" alt="Tesalia CBC"><div><h1>Comprobante de reclamo</h1><p>Tesalia CBC · '+(r.envioPowerAutomate==='enviado'?'Enviado correctamente':'Envío pendiente')+'</p></div></div>'+receiptBody(r,true)+'<div class="pdf-footer">'+escapeHtml(receiptNotice(r))+'<br>Comprobante de registro · No constituye una resolución del caso.</div></div>';
+}
+async function exportPdf(r){
+ fillPrintArea(r);
+ var area=$("print-area");area.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:186mm;';
+ await Promise.all(Array.from(area.querySelectorAll('img')).map(function(img){return img.decode().catch(function(){});}));
+ var sheet=$("print-sheet");var maxHeight=1020;var scale=Math.min(1,maxHeight/sheet.scrollHeight);sheet.style.zoom=scale;
+ area.style.cssText='';window.print();
 }
 
 /* =========================================================
@@ -2360,25 +2048,8 @@ function refreshHomeStats(){
   var el = document.getElementById(id);
   if(el && typeof LOGO_SRC !== "undefined") el.src = LOGO_SRC;
 });
-function applyStarOnlyLogos(){
-  var targets = [document.getElementById("logo-drawer"), document.getElementById("logo-success")].filter(Boolean);
-  if(!targets.length || typeof LOGO_SRC === "undefined") return;
-  var source = new Image();
-  source.onload = function(){
-    var cropHeight = Math.max(1, Math.floor(source.height * 0.46));
-    var canvas = document.createElement("canvas");
-    canvas.width = source.width;
-    canvas.height = cropHeight;
-    canvas.getContext("2d").drawImage(source, 0, 0, source.width, cropHeight, 0, 0, source.width, cropHeight);
-    var starSrc = canvas.toDataURL("image/png");
-    targets.forEach(function(target){ target.src = starSrc; target.alt = "Tesalia CBC"; });
-  };
-  source.src = LOGO_SRC;
-}
-applyStarOnlyLogos();
 document.getElementById("year-home").textContent = new Date().getFullYear();
 document.getElementById("year-drawer").textContent = new Date().getFullYear();
-$("input-planta").value = "LG";
 resetPaso2Form();
 renderCarrito();
 refreshHomeStats();
