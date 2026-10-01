@@ -412,6 +412,19 @@
   .evidence-action-btn:hover{background:rgba(10,23,48,0.88);}
   .evidence-action-btn--danger{background:rgba(122,31,31,0.82);}
   .evidence-action-btn--danger:hover{background:rgba(122,31,31,0.95);}
+  /* Dos opciones: Tomar foto / Galería */
+  .evidence-box:not(.has-image){border:none; background:transparent; min-height:0; cursor:default; overflow:visible; display:block;}
+  .evidence-box:not(.has-image):hover{border:none;}
+  .evidence-placeholder.evidence-choices{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0; width:100%;}
+  .evidence-placeholder.evidence-choices[hidden]{display:none;}
+  .evidence-choice{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    border:2px dashed var(--gray-300); border-radius:18px; background:#fff; color:var(--gray-500);
+    font:inherit; font-size:13px; font-weight:700; padding:22px 8px; min-height:118px; cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .evidence-choice i{font-size:26px; color:var(--blue);}
+  .evidence-choice:hover,.evidence-choice:focus-visible{border-color:var(--gold); background:var(--gray-50); outline:none;}
 
   /* ---------- Product list ---------- */
   .product-list{display:flex; flex-direction:column; gap:12px;}
@@ -900,8 +913,10 @@
         <p class="field-hint">Fotografía el código del lote de forma clara y legible.</p>
         <div class="evidence-box" id="lote-evidence-box">
           <input type="file" id="input-lote-foto" accept="image/*" capture="environment" hidden>
-          <div class="evidence-placeholder" id="lote-evidence-placeholder" role="button" tabindex="0" aria-label="Subir foto del lote">
-            <span><i class="fa-regular fa-image"></i></span><span>Toca para subir una foto</span>
+          <input type="file" id="input-lote-galeria" accept="image/*" hidden>
+          <div class="evidence-placeholder evidence-choices" id="lote-evidence-placeholder">
+            <button type="button" class="evidence-choice" id="lote-btn-camara"><i class="fa-solid fa-camera"></i><span>Tomar foto</span></button>
+            <button type="button" class="evidence-choice" id="lote-btn-galeria"><i class="fa-solid fa-images"></i><span>Galería</span></button>
           </div>
           <div class="evidence-preview-wrap" id="lote-foto-wrap" hidden>
             <img id="lote-foto-preview" class="evidence-preview" alt="Evidencia del lote">
@@ -926,8 +941,10 @@
         <label>Evidencia <span class="required-star">*</span></label>
         <div class="evidence-box" id="evidence-box">
           <input type="file" id="input-evidencia" accept="image/*" capture="environment" hidden>
-          <div class="evidence-placeholder" id="evidence-placeholder">
-            <span><i class="fa-regular fa-image"></i></span><span>Toca para subir una foto</span>
+          <input type="file" id="input-evidencia-galeria" accept="image/*" hidden>
+          <div class="evidence-placeholder evidence-choices" id="evidence-placeholder">
+            <button type="button" class="evidence-choice" id="evidence-btn-camara"><i class="fa-solid fa-camera"></i><span>Tomar foto</span></button>
+            <button type="button" class="evidence-choice" id="evidence-btn-galeria"><i class="fa-solid fa-images"></i><span>Galería</span></button>
           </div>
           <div class="evidence-preview-wrap" id="evidence-preview-wrap" hidden>
             <img id="evidence-preview" class="evidence-preview" alt="Evidencia del producto">
@@ -1621,11 +1638,13 @@ function setLotImage(url){
  $("lote-evidence-box").classList.toggle("has-image",Boolean(url));
  clearFieldError("err-lote");
 }
-function clearLotImage(){lotUploadVersion++;setLotImage(null);$("input-lote-foto").value='';}
-$("input-lote-foto").addEventListener("change",function(){var f=this.files[0];if(f){var version=++lotUploadVersion;setLotImage(null);resizeImageFile(f,function(url){if(version===lotUploadVersion)setLotImage(url);});}});
-$("lote-evidence-box").addEventListener("click",function(){if(!this.classList.contains("has-image"))$("input-lote-foto").click();});
-$("lote-evidence-placeholder").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("input-lote-foto").click();}});
-$("cambiar-lote-foto").addEventListener("click",function(e){e.stopPropagation();$("input-lote-foto").click();});
+function clearLotImage(){lotUploadVersion++;setLotImage(null);$("input-lote-foto").value='';$("input-lote-galeria").value='';}
+function onLotFile(){var f=this.files&&this.files[0];if(f){var version=++lotUploadVersion;setLotImage(null);resizeImageFile(f,function(url){if(version===lotUploadVersion)setLotImage(url);});}}
+$("input-lote-foto").addEventListener("change",onLotFile);
+$("input-lote-galeria").addEventListener("change",onLotFile);
+$("lote-btn-camara").addEventListener("click",function(e){e.stopPropagation();$("input-lote-foto").click();});
+$("lote-btn-galeria").addEventListener("click",function(e){e.stopPropagation();$("input-lote-galeria").click();});
+$("cambiar-lote-foto").addEventListener("click",function(e){e.stopPropagation();clearLotImage();});
 $("quitar-lote-foto").addEventListener("click",function(e){e.stopPropagation();clearLotImage();});
 function setEvidenceImage(dataUrl){
   state.evidenciaActual = dataUrl;
@@ -1638,28 +1657,35 @@ function setEvidenceImage(dataUrl){
 function clearEvidenceImage(){
   state.evidenciaActual = null;
   $("input-evidencia").value = "";
+  $("input-evidencia-galeria").value = "";
   $("evidence-preview-wrap").hidden = true;
   $("evidence-placeholder").hidden = false;
   $("evidence-box").classList.remove("has-image");
 }
 
-$("evidence-box").addEventListener("click", function(){
-  if($("evidence-box").classList.contains("has-image")) return;
+$("evidence-btn-camara").addEventListener("click", function(e){
+  e.stopPropagation();
   $("input-evidencia").click();
+});
+$("evidence-btn-galeria").addEventListener("click", function(e){
+  e.stopPropagation();
+  $("input-evidencia-galeria").click();
 });
 $("evidence-change").addEventListener("click", function(e){
   e.stopPropagation();
-  $("input-evidencia").click();
+  clearEvidenceImage();
 });
 $("evidence-remove").addEventListener("click", function(e){
   e.stopPropagation();
   clearEvidenceImage();
 });
-$("input-evidencia").addEventListener("change", function(){
+function onEvidenceFile(){
   var file = this.files && this.files[0];
   if(!file) return;
   resizeImageFile(file, setEvidenceImage);
-});
+}
+$("input-evidencia").addEventListener("change", onEvidenceFile);
+$("input-evidencia-galeria").addEventListener("change", onEvidenceFile);
 
 
 /* =========================================================
