@@ -496,6 +496,7 @@
   .history-row span:last-child{font-weight:600; text-align:right;}
   .history-prod{display:flex; gap:10px; padding:10px 0; border-bottom:1px dashed var(--gray-200); align-items:center;}
   .history-prod img{width:46px; height:46px; border-radius:10px; object-fit:cover; background:var(--gray-100);}
+  .history-noimg{width:46px; height:46px; border-radius:10px; background:var(--gray-100); color:var(--gray-500); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .history-actions-row{display:flex; justify-content:flex-end; gap:10px; padding-top:10px; flex-wrap:wrap;}
 
   /* ---------- Toasts ---------- */
@@ -1194,6 +1195,45 @@ function getClientes(){ return loadLS(LS_KEYS.clientes, []); }
 function getEjecutivos(){ return loadLS(LS_KEYS.ejecutivos, []); }
 function getReclamos(){ return loadLS(LS_KEYS.reclamos, []); }
 
+/* Las fotos en base64 ocupan mucho y localStorage solo admite ~5 MB.
+   Una vez enviado el reclamo, las fotos ya estan en el servidor, asi que
+   en el historial local se guarda una copia ligera sin fotos. */
+function stripImages(r){
+  return Object.assign({}, r, {
+    sinFotos: true,
+    productos: (r.productos || []).map(function(p){
+      var c = Object.assign({}, p);
+      delete c.evidencia; delete c.evidenciaLote;
+      return c;
+    })
+  });
+}
+function saveReclamos(list){
+  list = list.slice();
+  if(saveLS(LS_KEYS.reclamos, list)) return true;
+  // 1) Quitar fotos de los reclamos ya enviados
+  list = list.map(function(r){ return r.envioPowerAutomate === "enviado" && !r.sinFotos ? stripImages(r) : r; });
+  if(saveLS(LS_KEYS.reclamos, list)) return true;
+  // 2) Quitar fotos de los pendientes mas antiguos (el ultimo se conserva completo si cabe)
+  for(var i = 0; i < list.length - 1; i++){
+    if(!list[i].sinFotos){ list[i] = stripImages(list[i]); if(saveLS(LS_KEYS.reclamos, list)) return true; }
+  }
+  // 3) Descartar los reclamos enviados mas antiguos
+  while(list.length > 1){
+    var idx = list.findIndex(function(r){ return r.envioPowerAutomate === "enviado"; });
+    if(idx < 0 || idx === list.length - 1) break;
+    list.splice(idx, 1);
+    if(saveLS(LS_KEYS.reclamos, list)) return true;
+  }
+  return false;
+}
+function upsertReclamo(r){
+  var all = getReclamos();
+  var idx = all.findIndex(function(x){ return x.id === r.id; });
+  if(idx >= 0) all[idx] = r; else all.push(r);
+  return saveReclamos(all);
+}
+
 /* =========================================================
    HELPERS: UTIL
 ========================================================= */
@@ -1867,31 +1907,32 @@ $("btn-paso2-guardar").addEventListener("click", async function(){
   };
 
   reclamo.envioPowerAutomate="pendiente";
-  var reclamos = getReclamos();
-  reclamos.push(reclamo);
-  var ok = saveLS(LS_KEYS.reclamos, reclamos);
-
-  if(!ok){
-    toast("No se pudo guardar en este navegador. Revisa el espacio o los permisos de almacenamiento y vuelve a intentar.", "error", 6000);
-    return;
-  }
-
-  rememberContact("clientes",reclamo.cliente);
-  rememberContact("ejecutivos",reclamo.ejecutivo);
   var saveButton = this;
   saveButton.disabled = true;
   saveButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando reclamo';
+
+  // Copia local (si no cabe, no se bloquea el envio)
+  var guardadoLocal = upsertReclamo(reclamo);
+
   var enviado = false;
   try{
     await sendToPowerAutomate(reclamo);
     enviado = true;
     reclamo.envioPowerAutomate = "enviado";
-    saveLS(LS_KEYS.reclamos, reclamos);
+    upsertReclamo(stripImages(reclamo));
   }catch(error){
-    reclamo.envioPowerAutomate = "pendiente";
-    saveLS(LS_KEYS.reclamos, reclamos);
     console.error("No se pudo enviar el reclamo a Power Automate", error);
   }
+
+  if(!enviado && !guardadoLocal){
+    saveButton.disabled = false;
+    saveButton.innerHTML = 'Guardar y finalizar';
+    toast("No se pudo enviar el reclamo ni guardarlo en este navegador. Verifica la conexión y vuelve a intentar.", "error", 6000);
+    return;
+  }
+
+  rememberContact("clientes",reclamo.cliente);
+  rememberContact("ejecutivos",reclamo.ejecutivo);
 
   state.ultimoReclamo=reclamo;
   renderReceipt(reclamo);
@@ -1958,7 +1999,7 @@ function renderHistory(){
   wrap.innerHTML = reclamos.map(function(r){
     var prodsHtml = r.productos.map(function(p){
       return '<div class="history-prod">'+
-        '<img src="'+p.evidencia+'" alt="Evidencia">'+
+        (p.evidencia ? '<img src="'+p.evidencia+'" alt="Evidencia">' : '<div class="history-noimg" title="Fotos enviadas al sistema"><i class="fa-solid fa-image"></i></div>')+
         '<div><div style="font-weight:700;font-size:13px;">'+escapeHtml(p.producto)+'</div>'+
         '<div style="font-size:11.5px;color:var(--gray-500);"><i class="fa-solid fa-tag"></i> '+escapeHtml(p.lote)+' · Cant: '+escapeHtml(p.cantidad)+'</div></div>'+
       '</div>';
@@ -1992,7 +2033,7 @@ $("history-list").addEventListener("click", function(e){
     var id = delBtn.getAttribute("data-delrec");
     if(window.confirm("¿Eliminar este reclamo? Esta acción no se puede deshacer.")){
       var reclamos = getReclamos().filter(function(r){ return r.id !== id; });
-      saveLS(LS_KEYS.reclamos, reclamos);
+      saveReclamos(reclamos);
       renderHistory();
       refreshHomeStats();
       toast("Reclamo eliminado.", "success", 2000);
@@ -2026,7 +2067,7 @@ function rememberContact(key,person){
 function receiptBody(r,photos){
  var fields=[["Cliente",r.cliente.nombre],["Teléfono del cliente",r.cliente.telefono],["Equipo comercial",r.ejecutivo.nombre],["Teléfono del equipo comercial",r.ejecutivo.telefono],["Correo electrónico equipo comercial",r.ejecutivo.email],["Provincia",r.provincia],["Fecha",fmtFecha(r.fecha)]];
  return '<div class="receipt-grid">'+fields.map(function(f){return '<div><small>'+f[0]+'</small><strong>'+escapeHtml(f[1]||'—')+'</strong></div>';}).join('')+'</div><h3>Productos reclamados ('+r.productos.length+')</h3>'+r.productos.map(function(p,i){
- return '<div class="receipt-product"><strong>'+(i+1)+'. '+escapeHtml(p.producto)+'</strong><p>Unidades: '+escapeHtml(p.cantidad)+'</p><p>'+escapeHtml(p.observacion)+'</p><p>Evidencia del producto y foto del lote: adjuntas</p>'+(photos?'<div class="receipt-photos"><figure>Evidencia<img src="'+p.evidencia+'" alt="Evidencia del producto"></figure><figure>Lote<img src="'+p.evidenciaLote+'" alt="Foto del lote"></figure></div>':'')+'</div>';
+ return '<div class="receipt-product"><strong>'+(i+1)+'. '+escapeHtml(p.producto)+'</strong><p>Unidades: '+escapeHtml(p.cantidad)+'</p><p>'+escapeHtml(p.observacion)+'</p><p>Evidencia del producto y foto del lote: '+(p.evidencia?'adjuntas':'enviadas al sistema (no se conservan en este dispositivo)')+'</p>'+(photos&&p.evidencia?'<div class="receipt-photos"><figure>Evidencia<img src="'+p.evidencia+'" alt="Evidencia del producto"></figure><figure>Lote<img src="'+p.evidenciaLote+'" alt="Foto del lote"></figure></div>':'')+'</div>';
  }).join('');
 }
 function receiptNotice(r){return r.envioPowerAutomate==='enviado'?'Revise la gestión en la app de reclamos. Se le notificará el cierre por medio del correo empresarial registrado: '+r.ejecutivo.email+'.':'El envío está pendiente. Reintente para iniciar la gestión y las notificaciones por correo.';}
@@ -2039,7 +2080,7 @@ function renderReceipt(r){
 }
 $("btn-retry-send").addEventListener("click",async function(){
  var r=state.ultimoReclamo;this.disabled=true;
- try{await sendToPowerAutomate(r);r.envioPowerAutomate='enviado';var all=getReclamos();var idx=all.findIndex(function(p){return p.id===r.id;});if(idx>=0)all[idx]=r;saveLS(LS_KEYS.reclamos,all);renderReceipt(r);$("success-fecha").textContent='Guardado el '+fmtFecha(r.fecha)+' · Enviado correctamente';toast('Reclamo enviado correctamente.','success');}
+ try{await sendToPowerAutomate(r);r.envioPowerAutomate='enviado';upsertReclamo(stripImages(r));renderReceipt(r);$("success-fecha").textContent='Guardado el '+fmtFecha(r.fecha)+' · Enviado correctamente';toast('Reclamo enviado correctamente.','success');}
  catch(e){toast('No se pudo enviar. Verifica la conexión y vuelve a intentar.','error');}
  finally{this.disabled=false;}
 });
